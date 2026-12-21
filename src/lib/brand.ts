@@ -13,6 +13,15 @@ export const APP_NAME =
 /** Tor joylar uchun qisqartma (ilova ikonkasi ostida, sarlavha panelida) */
 export const APP_SHORT = 'Badiiy gimnastika'
 
+/** Kirish ekranida nom ikki qismga bo'lib ko'rsatiladi: yirik va mayda */
+export const APP_NAME_HEAD = 'Badiiy gimnastika'
+export const APP_NAME_TAIL =
+  'mashg\u2018ulot yuklamasini optimallashtirish monitoringini ' +
+  'amalga oshiruvchi mobil ilova'
+
+/** Shior */
+export const TAGLINE = 'Sog\u2018lom sportchi \u2013 yuksak natija'
+
 /** Ekran sarlavhalari uchun o'rta uzunlikdagi variant */
 export const APP_MEDIUM = 'Mashg\u2018ulot yuklamasini optimallashtirish'
 

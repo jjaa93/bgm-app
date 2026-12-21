@@ -192,24 +192,28 @@ uzilsa, ilova **o'zi lokal rejimga o'tadi** va ishlashda davom etadi.
 
 ---
 
-## 10. Kirish ekranini almashtirish
+## 10. Kirish ekranini o‘zgartirish
 
-Kirish ekrani bitta tayyor tasvirdan iborat — logotip, sarlavha va shior
-o‘sha tasvirga joylashtirilgan. Uni almashtirish uchun yangi tasvirni
-`public/kirish.webp` nomi bilan qo‘ying:
+**Suratni almashtirish.** Foni shaffof suratni `public/gimnastka.webp`
+nomi bilan qo‘ying:
 
 ```bash
 cd ~/bgm-app
-cp ~/Downloads/yangi-tasvir.png public/kirish.webp
+cp ~/Downloads/yangi-surat.webp public/gimnastka.webp
 npm run build
-git add -A && git commit -m "Kirish ekrani tasviri" && git push
+git add -A && git commit -m "Kirish ekrani surati" && git push
 ```
 
-Tasvir vertikal bo‘lsin (taxminan 1080×1560) va pastki qismi bo‘sh
-qolsin — tugmalar shu joyga tushadi.
+Surat o‘z maydoniga avtomatik sig‘adi — matn bilan ustma-ust tushmaydi.
 
-Tasvir ochilmasa, ilova zaxira ko‘rinishga o‘tadi: sarlavha matni va
-foni ajratilgan gimnastikachi surati. Ya‘ni ekran hech qachon bo‘sh qolmaydi.
+Oddiy fonli suratdan shaffof variant kerak bo‘lsa:
+
+```bash
+python3 scripts/make-hero.py ~/Downloads/yangi-surat.jpg
+```
+
+**Matnni o‘zgartirish.** Dastur nomi va shior `src/lib/brand.ts` faylida
+yozilgan — `APP_NAME_HEAD`, `APP_NAME_TAIL` va `TAGLINE` qatorlari.
 
 ## 11. Zaxira nusxa
 

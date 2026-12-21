@@ -12,6 +12,7 @@ import GymnastArt from './GymnastArt'
 export default function HeroImage({ className = '' }: { className?: string }) {
   const [failed, setFailed] = useState(false)
 
+  // SVG uchun preserveAspectRatio object-contain bilan bir xil ishlaydi
   if (failed) return <GymnastArt className={className} />
 
   return (

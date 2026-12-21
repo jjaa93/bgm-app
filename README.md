@@ -330,41 +330,41 @@ Himoya uchun **debug APK yetarli** — u ham telefonda to'liq ishlaydi.
 
 ---
 
-## 8. Kirish ekranidagi tasvirni almashtirish
+## 8. Kirish ekranidagi suratni almashtirish
 
-Kirish ekrani tayyor tasvirdan iborat: `public/kirish.webp` (1080×1560).
-Logotip, sarlavha va shior tasvirning o‘ziga joylashtirilgan, HTML‘da
-faqat tugmalar qoladi.
+Kirish ekrani uch qatlamdan iborat va ularning har biri alohida:
 
-Tasvirga qo‘yiladigan talablar:
+1. **Logotip, dastur nomi va shior** — HTML matni (`src/screens/Login.tsx`),
+   matnlar `src/lib/brand.ts` faylida
+2. **Gimnastikachi surati** — `public/gimnastka.webp`, foni shaffof
+3. **Tugmalar** — HTML
 
-- Nisbati **1080×1560** ga yaqin (vertikal)
-- Pastki qismi bo‘sh qolsin — tugmalar shu joyga tushadi
-- Fon rangi pastga qarab to‘qlashsin; pastki chetdagi rang `#1D2EA6`
-  bo‘lsa, sahifa foni bilan uzluksiz qo‘shiladi
+Surat o‘z maydoniga `object-contain` bilan sig‘diriladi, shuning uchun
+ekran qanday o‘lchamda bo‘lmasin **matn bilan hech qachon kesishmaydi**:
+joy torayganda surat kichrayadi.
 
-Almashtirish:
+Almashtirish — foni shaffof PNG yoki WebP tayyor bo‘lsa:
 
 ```bash
-cp yangi-tasvir.webp public/kirish.webp
+cp yangi-surat.webp public/gimnastka.webp
 npm run build
-git add -A && git commit -m "Kirish ekrani tasviri" && git push
+git add -A && git commit -m "Kirish ekrani surati" && git push
 ```
 
-Fon rangi boshqacha bo‘lsa, `src/components/SplashImage.tsx` va
-`src/screens/Login.tsx` fayllaridagi gradient qiymatlarini moslash kerak.
-
-Agar faqat gimnastikachini almashtirmoqchi bo‘lsangiz (sarlavhasiz),
-foni ajratilgan tasvir tayyorlovchi skript bor:
+Oddiy (fonli) suratdan shaffof variant tayyorlash uchun skript bor:
 
 ```bash
 python3 scripts/make-hero.py ~/Downloads/yangi-surat.jpg
 ```
 
-U `public/gimnastka.webp` faylini yangilaydi — bu zaxira ko‘rinishda
-ishlatiladi (`kirish.webp` ochilmay qolsa).
+U gimnastikachini fondan ajratadi, lentani rang bo‘yicha qo‘shadi va
+`public/gimnastka.webp` faylini yozadi. Boshqa suratda natija yetarli
+chiqmasa, skript boshidagi `CROP` va `RECT` qiymatlarini moslash kerak.
 
-> Tasvirda boshqa shaxs bo‘lsa, undan (voyaga yetmagan bo‘lsa —
+Surat ochilmasa, ilova o‘rnatilgan chizma tasvirga qaytadi — kirish ekrani
+hech qachon bo‘sh qolmaydi.
+
+> Suratda boshqa shaxs bo‘lsa, undan (voyaga yetmagan bo‘lsa —
 > ota-onasidan) yozma rozilik olinishi kerak. Litsenziyalangan stock surat
 > yoki sun‘iy intellekt yaratgan tasvir ham mos keladi.
 

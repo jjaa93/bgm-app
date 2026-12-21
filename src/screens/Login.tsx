@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useStore } from '../store'
-import SplashImage from '../components/SplashImage'
-import { CERTIFICATE } from '../lib/brand'
+import HeroImage from '../components/HeroImage'
+import { APP_NAME_HEAD, APP_NAME_TAIL, TAGLINE, CERTIFICATE } from '../lib/brand'
 import {
   Shield, ChevronLeft, Eye, EyeOff, AlertCircle, Loader2, Info, Download,
 } from 'lucide-react'
@@ -39,20 +39,45 @@ export default function Login() {
   if (mode === 'start') {
     return (
       <div
-        className="flex-1 flex flex-col overflow-y-auto text-white"
+        className="login-screen flex flex-col overflow-y-auto text-white"
         style={{
-          // Tasvirning pastki rangi bilan bir xil — chegara ko'rinmaydi
-          backgroundColor: '#1D2EA6',
+          background: 'linear-gradient(180deg, #2543E8 0%, #1D33D4 45%, #1D2C88 100%)',
           paddingTop: 'var(--safe-top)',
           paddingBottom: 'var(--safe-bottom)',
         }}
       >
-        <SplashImage />
+        {/* Logotip, dastur nomi va shior */}
+        <div className="px-5 pt-6 shrink-0">
+          <div className="flex items-start gap-3">
+            <img
+              src="./icon.svg"
+              alt=""
+              className="w-14 h-14 rounded-2xl shrink-0 shadow-lg"
+              draggable={false}
+            />
+            <div className="min-w-0 pt-0.5">
+              <h1 className="text-[25px] font-extrabold leading-none tracking-tight">
+                {APP_NAME_HEAD}
+              </h1>
+              <p className="text-[12.5px] text-brand-100 leading-snug mt-1.5">
+                {APP_NAME_TAIL}
+              </p>
+            </div>
+          </div>
+          <p className="text-center text-[15px] font-bold italic mt-5">
+            {TAGLINE}
+          </p>
+        </div>
 
-        <div
-          className="px-6 pb-7 pt-6 space-y-2.5 shrink-0 mt-auto"
-          style={{ background: 'linear-gradient(180deg, #1D2EA6 0%, #1D2C88 55%)' }}
-        >
+        {/* Gimnastikachi — alohida qatlamda, matn bilan hech qachon kesishmaydi.
+            object-contain tasvirni maydon ichiga sig'diradi, tashqariga chiqmaydi. */}
+        <div className="flex-1 min-h-0 px-5 py-3">
+          <div className="w-full h-full max-w-[340px] mx-auto">
+            <HeroImage className="w-full h-full object-contain" />
+          </div>
+        </div>
+
+        <div className="px-6 pb-7 pt-1 space-y-2.5 shrink-0">
           <button
             className="btn w-full py-3.5 bg-white text-brand-800 font-semibold shadow-lift hover:bg-brand-50"
             onClick={() => { setMode('login'); setErr(null) }}

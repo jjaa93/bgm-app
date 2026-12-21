@@ -27,6 +27,14 @@
 }
 
 @layer components {
+  /* Kirish ekrani: balandlik aniq bo'lishi kerak, aks holda flex ichidagi
+     tasvir ekran bo'yicha kichraymaydi. dvh brauzer paneli hisobga olingan
+     balandlikni beradi; eski brauzerlar vh ni ishlatadi. */
+  .login-screen {
+    height: 100vh;
+    height: 100dvh;
+  }
+
   .app-shell {
     @apply mx-auto w-full max-w-[460px] min-h-full bg-slate-50 shadow-xl relative;
   }
