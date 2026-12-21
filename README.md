@@ -89,6 +89,7 @@ src/
 
 scripts/
 ├─ check-model.ts   — formulalarni tekshirish skripti
+├─ make-hero.py     — kirish ekrani surati uchun fonni ajratish
 ├─ e2e.mjs          — himoya kuni yo'li bo'yicha avtomatik sinov (20 ta tekshiruv)
 └─ shots.mjs        — ekran rasmlarini avtomatik olish
 ```
@@ -329,28 +330,43 @@ Himoya uchun **debug APK yetarli** — u ham telefonda to'liq ishlaydi.
 
 ---
 
-## 8. Kirish ekranidagi suratni almashtirish
+## 8. Kirish ekranidagi tasvirni almashtirish
 
-Kirish ekranida standart holatda chizma tasvir turadi. Haqiqiy surat qo‘yish uchun
-faylni shu nom bilan `public/` papkasiga joylashtiring:
+Kirish ekrani tayyor tasvirdan iborat: `public/kirish.webp` (1080×1560).
+Logotip, sarlavha va shior tasvirning o‘ziga joylashtirilgan, HTML‘da
+faqat tugmalar qoladi.
 
-```
-public/gimnastka.jpg
-```
+Tasvirga qo‘yiladigan talablar:
 
-Tavsiya: vertikal surat (masalan 1000×1400 piksel), JPG, 500 KB gacha.
-Fayl qo‘yilishi bilan ilova uni avtomatik ko‘rsatadi — kodga tegish shart emas.
-Fayl bo‘lmasa yoki ochilmasa, chizma tasvirga qaytadi.
+- Nisbati **1080×1560** ga yaqin (vertikal)
+- Pastki qismi bo‘sh qolsin — tugmalar shu joyga tushadi
+- Fon rangi pastga qarab to‘qlashsin; pastki chetdagi rang `#1D2EA6`
+  bo‘lsa, sahifa foni bilan uzluksiz qo‘shiladi
+
+Almashtirish:
 
 ```bash
-cp ~/Downloads/surat.jpg public/gimnastka.jpg
+cp yangi-tasvir.webp public/kirish.webp
 npm run build
-git add -A && git commit -m "Kirish ekrani surati" && git push
+git add -A && git commit -m "Kirish ekrani tasviri" && git push
 ```
 
-> Surat boshqa shaxsga tegishli bo‘lsa, undan (voyaga yetmagan bo‘lsa —
-> ota-onasidan) yozma rozilik olinishi kerak. Litsenziyalangan stock surat ham
-> mos keladi.
+Fon rangi boshqacha bo‘lsa, `src/components/SplashImage.tsx` va
+`src/screens/Login.tsx` fayllaridagi gradient qiymatlarini moslash kerak.
+
+Agar faqat gimnastikachini almashtirmoqchi bo‘lsangiz (sarlavhasiz),
+foni ajratilgan tasvir tayyorlovchi skript bor:
+
+```bash
+python3 scripts/make-hero.py ~/Downloads/yangi-surat.jpg
+```
+
+U `public/gimnastka.webp` faylini yangilaydi — bu zaxira ko‘rinishda
+ishlatiladi (`kirish.webp` ochilmay qolsa).
+
+> Tasvirda boshqa shaxs bo‘lsa, undan (voyaga yetmagan bo‘lsa —
+> ota-onasidan) yozma rozilik olinishi kerak. Litsenziyalangan stock surat
+> yoki sun‘iy intellekt yaratgan tasvir ham mos keladi.
 
 ## 9. Ma'lumotlar
 

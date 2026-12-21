@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useStore } from '../store'
-import HeroImage from '../components/HeroImage'
-import { APP_NAME, CERTIFICATE } from '../lib/brand'
+import SplashImage from '../components/SplashImage'
+import { CERTIFICATE } from '../lib/brand'
 import {
   Shield, ChevronLeft, Eye, EyeOff, AlertCircle, Loader2, Info, Download,
 } from 'lucide-react'
@@ -39,27 +39,20 @@ export default function Login() {
   if (mode === 'start') {
     return (
       <div
-        className="flex-1 flex flex-col overflow-y-auto bg-gradient-to-b from-brand-600 via-brand-700 to-brand-900 text-white"
-        style={{ paddingTop: 'var(--safe-top)', paddingBottom: 'var(--safe-bottom)' }}
+        className="flex-1 flex flex-col overflow-y-auto text-white"
+        style={{
+          // Tasvirning pastki rangi bilan bir xil — chegara ko'rinmaydi
+          backgroundColor: '#1D2EA6',
+          paddingTop: 'var(--safe-top)',
+          paddingBottom: 'var(--safe-bottom)',
+        }}
       >
-        <div className="px-5 pt-7 shrink-0">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/15 grid place-items-center backdrop-blur shrink-0 mt-0.5">
-              <Shield size={19} />
-            </div>
-            <h1 className="text-[16px] font-bold leading-snug">{APP_NAME}</h1>
-          </div>
-        </div>
+        <SplashImage />
 
-        <div className="shrink-0 grid place-items-center px-6 py-4">
-          <HeroImage className="max-h-[38vh] max-w-[290px] w-auto h-auto" />
-        </div>
-
-        <div className="px-6 pb-7 pt-1 space-y-2.5 mt-auto shrink-0">
-          <p className="text-center text-brand-100 text-sm font-medium mb-4">
-            Sog'lom sportchi — yuksak natija
-          </p>
-
+        <div
+          className="px-6 pb-7 pt-6 space-y-2.5 shrink-0 mt-auto"
+          style={{ background: 'linear-gradient(180deg, #1D2EA6 0%, #1D2C88 55%)' }}
+        >
           <button
             className="btn w-full py-3.5 bg-white text-brand-800 font-semibold shadow-lift hover:bg-brand-50"
             onClick={() => { setMode('login'); setErr(null) }}

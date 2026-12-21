@@ -2,14 +2,12 @@ import { useState } from 'react'
 import GymnastArt from './GymnastArt'
 
 /**
- * Kirish ekranidagi asosiy tasvir.
+ * Kirish ekranidagi asosiy tasvir — shaffof fonli, ko'k gradientga singib turadi.
  *
- * Agar `public/gimnastka.jpg` fayli mavjud bo'lsa — o'sha surat ko'rsatiladi.
- * Fayl qo'yilmagan yoki ochilmasa — chizma tasvirga qaytiladi.
- * Shu tufayli suratni almashtirish uchun bitta fayl qo'yish kifoya,
- * kodga tegish shart emas.
+ * Surat `public/gimnastka.webp` faylida (foni ajratilgan PNG/WebP).
+ * Fayl ochilmasa — chizma tasvirga qaytiladi, ya'ni ekran hech qachon bo'sh qolmaydi.
  *
- * Tavsiya etiladigan surat: vertikal (4:5 nisbat, masalan 900×1125), JPG, 500 KB gacha.
+ * Yangi surat tayyorlash:  python3 scripts/make-hero.py <manba-surat>
  */
 export default function HeroImage({ className = '' }: { className?: string }) {
   const [failed, setFailed] = useState(false)
@@ -18,10 +16,11 @@ export default function HeroImage({ className = '' }: { className?: string }) {
 
   return (
     <img
-      src="./gimnastka.jpg"
+      src="./gimnastka.webp"
       alt="Badiiy gimnastika"
       onError={() => setFailed(true)}
-      className={`object-contain rounded-3xl shadow-2xl ring-1 ring-white/25 ${className}`}
+      className={`object-contain drop-shadow-2xl select-none pointer-events-none ${className}`}
+      draggable={false}
     />
   )
 }

@@ -192,23 +192,24 @@ uzilsa, ilova **o'zi lokal rejimga o'tadi** va ishlashda davom etadi.
 
 ---
 
-## 10. Kirish ekranidagi suratni almashtirish
+## 10. Kirish ekranini almashtirish
 
-Kirish ekranidagi tasvirni haqiqiy surat bilan almashtirish uchun faylni
-loyihaning `public/` papkasiga `gimnastka.jpg` nomi bilan qo‘ying, so‘ng
-o‘zgarishni GitHub‘ga yuboring:
+Kirish ekrani bitta tayyor tasvirdan iborat — logotip, sarlavha va shior
+o‘sha tasvirga joylashtirilgan. Uni almashtirish uchun yangi tasvirni
+`public/kirish.webp` nomi bilan qo‘ying:
 
 ```bash
-cp ~/Downloads/surat.jpg public/gimnastka.jpg
+cd ~/bgm-app
+cp ~/Downloads/yangi-tasvir.png public/kirish.webp
 npm run build
-git add -A && git commit -m "Kirish ekrani surati" && git push
+git add -A && git commit -m "Kirish ekrani tasviri" && git push
 ```
 
-Tavsiya: vertikal surat, taxminan 1000×1400 piksel, JPG, 500 KB gacha.
-Fayl bo‘lmasa ilova hozirgi chizma tasvirni ko‘rsatadi.
+Tasvir vertikal bo‘lsin (taxminan 1080×1560) va pastki qismi bo‘sh
+qolsin — tugmalar shu joyga tushadi.
 
-Surat boshqa shaxsga tegishli bo‘lsa, undan rozilik olinishi kerak;
-voyaga yetmagan bo‘lsa — ota-onasidan yozma rozilik.
+Tasvir ochilmasa, ilova zaxira ko‘rinishga o‘tadi: sarlavha matni va
+foni ajratilgan gimnastikachi surati. Ya‘ni ekran hech qachon bo‘sh qolmaydi.
 
 ## 11. Zaxira nusxa
 
