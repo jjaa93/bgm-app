@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#1d33d4" />
+<title>BGM-Yuklama — ilovani olish</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  :root{
+    --brand:#1d33d4; --brand-dark:#141c4f; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --bg:#f1f5f9; --card:#fff;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+  header{
+    background:linear-gradient(160deg,#2543e8,#141c4f);
+    color:#fff;padding:34px 16px 54px;text-align:center;
+  }
+  header .inner{max-width:560px;margin:0 auto}
+  .logo{width:66px;height:66px;border-radius:19px;margin:0 auto 14px;display:block}
+  h1{font-size:21px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+  .sub{font-size:13.5px;opacity:.82;margin:0}
+  .card{
+    background:var(--card);border-radius:18px;padding:20px;margin-top:16px;
+    box-shadow:0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.04);
+  }
+  .card:first-of-type{margin-top:-34px}
+  h2{font-size:15px;margin:0 0 4px;font-weight:700}
+  .hint{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:100%;padding:15px 18px;border-radius:13px;border:0;
+    font-size:15px;font-weight:650;cursor:pointer;text-decoration:none;
+    transition:transform .12s,background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:#1a2bb5}
+  .btn-ghost{background:#fff;color:var(--brand);border:1.5px solid #bfd3ff;margin-top:10px}
+  .btn-ghost:hover{background:#eef4ff}
+  .btn svg{flex:none}
+  .qr{
+    margin:18px auto 0;width:168px;height:168px;background:#fff;
+    border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;padding:10px;
+  }
+  .qr img,.qr canvas{width:100%;height:100%;display:block}
+  .qr-label{text-align:center;font-size:11.5px;color:var(--muted);margin:9px 0 0}
+  .url{
+    display:block;margin:10px 0 0;padding:10px 12px;background:#f8fafc;
+    border:1px solid var(--line);border-radius:10px;font-size:12px;
+    color:var(--brand);word-break:break-all;text-align:center;text-decoration:none;
+  }
+  ol,ul{margin:0;padding-left:20px}
+  li{font-size:13px;margin:7px 0;color:#334155}
+  li strong{color:var(--ink)}
+  .creds{
+    display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px;
+  }
+  .cred{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+  .cred .role{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .cred .val{font-size:13px;font-weight:650;margin-top:3px;font-variant-numeric:tabular-nums}
+  .note{
+    display:flex;gap:9px;align-items:flex-start;background:#eef4ff;
+    border:1px solid #dbe6ff;border-radius:12px;padding:12px 13px;margin-top:14px;
+  }
+  .note p{margin:0;font-size:12.5px;color:#1d2c88}
+  .warn{background:#fffbeb;border-color:#fde68a}
+  .warn p{color:#854d0e}
+  footer{text-align:center;font-size:11.5px;color:var(--muted);margin-top:26px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <img src="./icon.svg" alt="" class="logo" />
+    <h1>Badiiy gimnastika — Yuklama optimallashtirish</h1>
+    <p class="sub">Mashg'ulot yuklamalarini individual-differensial boshqarish tizimi</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>Ilovani ochish</h2>
+    <p class="hint">Ikki usuldan birini tanlang — ikkalasi ham bir xil ishlaydi.</p>
+
+    <a class="btn btn-primary" href="./index.html">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      Brauzerda ochish
+    </a>
+
+    <a class="btn btn-ghost" id="apk" href="./bgm-yuklama.apk" download>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+      Android ilovasini yuklab olish
+    </a>
+
+    <div class="qr" id="qrBox"><span style="font-size:11px;color:#94a3b8">QR yuklanmoqda…</span></div>
+    <p class="qr-label">Telefon kamerasi bilan skanerlang</p>
+    <a class="url" id="appUrl" href="./index.html">—</a>
+  </div>
+
+  <div class="card">
+    <h2>Sinab ko'rish uchun hisoblar</h2>
+    <p class="hint">Yoki o'zingiz ro'yxatdan o'ting — bu bir necha soniya oladi.</p>
+    <div class="creds">
+      <div class="cred">
+        <div class="role">Administrator</div>
+        <div class="val">admin</div>
+        <div class="val">admin2026</div>
+      </div>
+      <div class="cred">
+        <div class="role">Murabbiy</div>
+        <div class="val">murabbiy</div>
+        <div class="val">murabbiy2026</div>
+      </div>
+    </div>
+    <div class="note">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2543e8" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <p>Hisobsiz ham ko'rish mumkin: kirish ekranidagi <strong>«Hisobsiz ko'rish — demo rejim»</strong> tugmasi.</p>
+    </div>
+  </div>
+
+  <div class="card" id="installCard">
+    <h2>Android ilovasini o'rnatish</h2>
+    <p class="hint">Birinchi marta o'rnatganda Android ruxsat so'raydi — bu normal holat.</p>
+    <ol>
+      <li><strong>Yuklab olish</strong> tugmasini bosing, fayl yuklanishini kuting.</li>
+      <li>Yuklangan <strong>bgm-yuklama.apk</strong> faylini oching.</li>
+      <li>Android «Noma'lum manbalar» haqida ogohlantirsa —
+          <strong>Sozlamalar → Ruxsat berish</strong> ni tanlang va orqaga qayting.</li>
+      <li><strong>O'rnatish</strong> tugmasini bosing.</li>
+    </ol>
+    <div class="note warn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:1px"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <p>Ilova Play Store orqali tarqatilmagani uchun bu ogohlantirish chiqadi.
+         Internet talab qilinmaydi — o'rnatilgandan so'ng ilova to'liq oflayn ishlaydi.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ilova nima qiladi</h2>
+    <ul>
+      <li>Mashg'ulot ma'lumotidan <strong>ichki yuklama (sRPE)</strong> va
+          <strong>tashqi yuklamani</strong> hisoblaydi</li>
+      <li><strong>Kompleks yuklama indeksini (BGMYKI)</strong> chiqaradi va uni
+          tarkibiy qismlarga ajratib ko'rsatadi</li>
+      <li>Yuklamani <strong>Z1–Z4 zonalariga</strong> ajratadi, pulsni ikkilamchi tekshiruv sifatida solishtiradi</li>
+      <li>Qaror algoritmi bo'yicha <strong>keyingi mashg'ulot uchun tavsiya</strong> beradi</li>
+      <li>Haftalik reja, monitoring, murabbiy paneli va <strong>Excel/PDF hisobot</strong></li>
+    </ul>
+  </div>
+
+  <footer>BGM-Yuklama · 1.0.0</footer>
+</div>
+
+<script src="./config.js"></script>
+<script src="./qr.js"></script>
+<script>
+  // Ilova manzili — shu sahifa joylashgan papka
+  var base = location.href.replace(/\/[^/]*$/, '/');
+  var appUrl = base + 'index.html';
+  var a = document.getElementById('appUrl');
+  a.textContent = appUrl.replace(/^https?:\/\//, '');
+  a.href = appUrl;
+
+  // APK manzili config.js dan olinishi mumkin (masalan, GitHub Releases havolasi)
+  var cfg = window.__BGM_CONFIG__ || {};
+  if (cfg.apkUrl) document.getElementById('apk').href = cfg.apkUrl;
+
+  // QR kod — kutubxona loyiha ichida, internetsiz ham ishlaydi
+  (function () {
+    var box = document.getElementById('qrBox');
+    try {
+      box.innerHTML = window.makeQR(appUrl, 148);
+      var svg = box.querySelector('svg');
+      if (svg) { svg.setAttribute('width', '148'); svg.setAttribute('height', '148'); }
+    } catch (e) {
+      var l = document.querySelector('.qr-label');
+      if (l) l.parentNode.removeChild(l);
+      box.parentNode.removeChild(box);
+    }
+  })();
+</script>
+</body>
+</html>

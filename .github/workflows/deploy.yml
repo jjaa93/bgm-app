@@ -1,0 +1,79 @@
+name: Sayt va APK
+
+# Bitta ish: veb saytni GitHub Pages ga joylashtiradi VA Android APK ni yig'ib,
+# saytning o'ziga qo'shadi. Natijada yuklab olish tugmasi darhol ishlaydi.
+#
+# Birinchi marta: Settings → Pages → Source = "GitHub Actions" ni tanlang.
+# Keyin har bir `git push` da sayt avtomatik yangilanadi.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Bog'liqliklarni o'rnatish
+        run: npm ci
+
+      - name: Veb versiyani yig'ish
+        run: npm run build
+
+      - name: Capacitor sinxronlash
+        run: npx cap sync android
+
+      - name: APK yig'ish
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: APK ni saytga qo'shish
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk dist/bgm-yuklama.apk
+
+      - name: APK ni alohida ham saqlash
+        uses: actions/upload-artifact@v4
+        with:
+          name: bgm-yuklama-apk
+          path: dist/bgm-yuklama.apk
+          if-no-files-found: error
+
+      - name: Pages uchun tayyorlash
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

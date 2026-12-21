@@ -1,0 +1,60 @@
+name: APK yig'ish
+
+# Noutbukka Android Studio o'rnatmasdan ham APK olish yo'li.
+# Ishga tushirish: GitHub → Actions → "APK yig'ish" → Run workflow
+# Natija: shu ishning "Artifacts" bo'limida bgm-yuklama-debug.apk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Node.js o'rnatish
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Java (JDK 21) o'rnatish
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Bog'liqliklarni o'rnatish
+        run: npm ci
+
+      - name: Veb versiyani yig'ish
+        run: npm run build
+
+      - name: Capacitor sinxronlash
+        run: npx cap sync android
+
+      - name: gradlew ga ruxsat berish
+        run: chmod +x android/gradlew
+
+      - name: Debug APK yig'ish
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: APK ni yuklash
+        uses: actions/upload-artifact@v4
+        with:
+          name: bgm-yuklama-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Veb versiyani yuklash
+        uses: actions/upload-artifact@v4
+        with:
+          name: bgm-yuklama-web
+          path: dist

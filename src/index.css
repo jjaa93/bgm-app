@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-slate-100 text-slate-900 antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  /* Raqamlar jadvalda tekis turishi uchun */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply mx-auto w-full max-w-[460px] min-h-full bg-slate-50 shadow-xl relative;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold
+           transition active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-700 text-white py-3.5 px-5 shadow-lift hover:bg-brand-800;
+  }
+
+  .btn-ghost {
+    @apply btn bg-white text-brand-700 py-3.5 px-5 border border-brand-200 hover:bg-brand-50;
+  }
+
+  .btn-sm {
+    @apply btn text-sm py-2 px-3;
+  }
+
+  .field-label {
+    @apply flex items-center gap-2 text-sm font-medium text-slate-700;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base
+           outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+
+  .seg {
+    @apply flex-1 rounded-lg py-2 text-sm font-semibold transition;
+  }
+
+  .seg-on {
+    @apply bg-brand-700 text-white shadow-sm;
+  }
+
+  .seg-off {
+    @apply text-slate-500 hover:text-slate-700;
+  }
+}
+
+/* Diapazon (slider) ko'rinishi */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #2543e8;
+  box-shadow: 0 2px 6px rgba(16, 24, 40, 0.25);
+  cursor: pointer;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #2543e8;
+  box-shadow: 0 2px 6px rgba(16, 24, 40, 0.25);
+  cursor: pointer;
+  border-color: #2543e8;
+}
+
+/* Scrollbar — nozik */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.28s ease-out both;
+}
