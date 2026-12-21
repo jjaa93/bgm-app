@@ -44,7 +44,7 @@ export default function Report() {
         label: fmtDateShort(ws),
         au,
         color: au > athlete.weeklyBaseAU * 1.1 ? '#ef4444'
-          : au < athlete.weeklyBaseAU * 0.7 ? '#0ea5e9' : '#2543e8',
+          : au < athlete.weeklyBaseAU * 0.7 ? '#0ea5e9' : '#db2777',
       })
     }
 
@@ -184,7 +184,7 @@ export default function Report() {
                 <SectionTitle>Samaradorlik ko'rsatkichlari</SectionTitle>
                 <Card>
                   <div className="flex justify-around">
-                    <Gauge value={d.eff.technical} label="Texnik sifat" color="#2543e8" />
+                    <Gauge value={d.eff.technical} label="Texnik sifat" color="#db2777" />
                     <Gauge value={d.eff.recovery} label="Tiklanish" color="#16a34a" />
                     <Gauge value={d.eff.adaptation} label="Moslashuv" color="#7c3aed" />
                   </div>

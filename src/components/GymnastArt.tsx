@@ -7,9 +7,9 @@ export default function GymnastArt({ className = '' }: { className?: string }) {
     <svg viewBox="0 0 260 300" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="ribbonG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#f0abfc" />
-          <stop offset="45%" stopColor="#f472b6" />
-          <stop offset="100%" stopColor="#fb923c" />
+          <stop offset="0%" stopColor="#99f6e4" />
+          <stop offset="45%" stopColor="#2dd4bf" />
+          <stop offset="100%" stopColor="#06b6d4" />
         </linearGradient>
         <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#ffffff" />

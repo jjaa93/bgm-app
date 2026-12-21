@@ -4,18 +4,20 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Asosiy rang: pushti (rose). 700 — asosiy ton: oq matn bilan
+        // kontrasti 6,0:1, ya'ni WCAG AA talabidan yuqori.
         brand: {
-          50: '#eef4ff',
-          100: '#dbe6ff',
-          200: '#bfd3ff',
-          300: '#93b4ff',
-          400: '#608bff',
-          500: '#3b63f6',
-          600: '#2543e8',
-          700: '#1d33d4',
-          800: '#1e2ead',
-          900: '#1d2c88',
-          950: '#141c4f',
+          50: '#fdf2f8',
+          100: '#fce7f3',
+          200: '#fbcfe8',
+          300: '#f9a8d4',
+          400: '#f472b6',
+          500: '#ec4899',
+          600: '#db2777',
+          700: '#be185d',
+          800: '#9d174d',
+          900: '#831843',
+          950: '#500724',
         },
         zone: {
           z1: '#22c55e',

@@ -136,7 +136,7 @@ export function Segmented<T extends string>({
 /* ── Doiraviy ko'rsatkich (gauge) ────────────────────────── */
 
 export function Gauge({
-  value, label, color = '#2543e8', size = 82,
+  value, label, color = '#db2777', size = 82,
 }: { value: number; label: string; color?: string; size?: number }) {
   const r = (size - 10) / 2
   const c = 2 * Math.PI * r

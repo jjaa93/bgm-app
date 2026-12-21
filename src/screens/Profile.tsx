@@ -32,7 +32,7 @@ export default function Profile() {
               <h2 className="font-bold text-slate-900">{athlete.fullName}</h2>
               <p className="text-xs text-slate-500">{athlete.group}</p>
               <div className="flex gap-1.5 mt-1.5">
-                <Badge color="#1d33d4" bg="#dbe6ff">{athlete.level}</Badge>
+                <Badge color="#be185d" bg="#fce7f3">{athlete.level}</Badge>
                 <Badge color="#475569" bg="#f1f5f9">{athlete.age} yosh</Badge>
               </div>
             </div>
@@ -105,7 +105,7 @@ export default function Profile() {
                     className="w-10 h-10 rounded-full grid place-items-center text-white text-[13px] font-bold shrink-0"
                     style={{
                       background: user.role === 'admin' ? '#7c3aed'
-                        : user.role === 'murabbiy' ? '#0891b2' : '#2543e8',
+                        : user.role === 'murabbiy' ? '#0891b2' : '#db2777',
                     }}
                   >
                     {user.fullName.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()}
@@ -117,8 +117,8 @@ export default function Profile() {
                     <p className="text-[11.5px] text-slate-500">@{user.username}</p>
                   </div>
                   <Badge
-                    color={user.role === 'admin' ? '#7c3aed' : user.role === 'murabbiy' ? '#0891b2' : '#2543e8'}
-                    bg={user.role === 'admin' ? '#ede9fe' : user.role === 'murabbiy' ? '#cffafe' : '#dbe6ff'}
+                    color={user.role === 'admin' ? '#7c3aed' : user.role === 'murabbiy' ? '#0891b2' : '#db2777'}
+                    bg={user.role === 'admin' ? '#ede9fe' : user.role === 'murabbiy' ? '#cffafe' : '#fce7f3'}
                   >
                     {ROLE_LABELS[user.role]}
                   </Badge>

@@ -95,7 +95,7 @@ export default function Monitoring() {
         <div>
           <SectionTitle
             action={
-              <Badge color="#1d33d4" bg="#dbe6ff">
+              <Badge color="#be185d" bg="#fce7f3">
                 o'rtacha {d.index.toFixed(2)}
               </Badge>
             }
@@ -128,8 +128,8 @@ export default function Monitoring() {
                     formatter={(v: number) => [v.toFixed(2), 'Indeks']}
                   />
                   <Line isAnimationActive={false}
-                    type="monotone" dataKey="indeks" stroke="#2543e8" strokeWidth={2.4}
-                    dot={{ r: 3, fill: '#2543e8', strokeWidth: 0 }}
+                    type="monotone" dataKey="indeks" stroke="#db2777" strokeWidth={2.4}
+                    dot={{ r: 3, fill: '#db2777', strokeWidth: 0 }}
                     activeDot={{ r: 5 }}
                   />
                 </LineChart>

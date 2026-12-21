@@ -26,7 +26,7 @@ function rng(seed: number) {
   }
 }
 
-const AVATARS = ['#2543e8', '#db2777', '#0891b2', '#7c3aed', '#ea580c', '#059669', '#d946ef', '#0284c7']
+const AVATARS = ['#db2777', '#db2777', '#0891b2', '#7c3aed', '#ea580c', '#059669', '#d946ef', '#0284c7']
 
 interface Spec {
   fullName: string

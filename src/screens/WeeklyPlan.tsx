@@ -111,7 +111,7 @@ export default function WeeklyPlan() {
           <Card>
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold text-slate-600">Haftalik yuklama</span>
-              <Badge color="#1d33d4" bg="#dbe6ff">
+              <Badge color="#be185d" bg="#fce7f3">
                 {plan.mWeek.week}-hafta · {plan.mWeek.percentLabel}
               </Badge>
             </div>
@@ -276,7 +276,7 @@ export default function WeeklyPlan() {
                     <div className="flex items-center gap-2">
                       <p className="font-bold text-slate-900">{w.week}-hafta</p>
                       {active && (
-                        <Badge color="#1d33d4" bg="#dbe6ff">joriy</Badge>
+                        <Badge color="#be185d" bg="#fce7f3">joriy</Badge>
                       )}
                     </div>
                     <p className="text-xs text-slate-500">{w.goal}</p>

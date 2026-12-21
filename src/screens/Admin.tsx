@@ -115,7 +115,7 @@ function UsersTab() {
                 className="w-9 h-9 rounded-full grid place-items-center text-white text-[12px] font-bold shrink-0"
                 style={{
                   background: u.role === 'admin' ? '#7c3aed'
-                    : u.role === 'murabbiy' ? '#0891b2' : '#2543e8',
+                    : u.role === 'murabbiy' ? '#0891b2' : '#db2777',
                 }}
               >
                 {u.fullName.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()}

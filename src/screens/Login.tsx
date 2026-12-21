@@ -41,7 +41,7 @@ export default function Login() {
       <div
         className="login-screen flex flex-col overflow-y-auto text-white"
         style={{
-          background: 'linear-gradient(180deg, #2543E8 0%, #1D33D4 45%, #1D2C88 100%)',
+          background: 'linear-gradient(180deg, #BE185D 0%, #9D174D 42%, #6B0F38 100%)',
           paddingTop: 'var(--safe-top)',
           paddingBottom: 'var(--safe-bottom)',
         }}
@@ -71,8 +71,16 @@ export default function Login() {
 
         {/* Gimnastikachi — alohida qatlamda, matn bilan hech qachon kesishmaydi.
             object-contain tasvirni maydon ichiga sig'diradi, tashqariga chiqmaydi. */}
-        <div className="flex-1 min-h-0 px-5 py-3">
-          <div className="w-full h-full max-w-[340px] mx-auto">
+        <div className="flex-1 min-h-0 px-5 py-3 relative">
+          {/* Yumshoq yorug'lik: to'q ko'k legging to'q fonda ajralib tursin */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(ellipse 56% 44% at 50% 50%, rgba(255,255,255,0.15), rgba(255,255,255,0) 72%)',
+            }}
+          />
+          <div className="w-full h-full max-w-[340px] mx-auto relative">
             <HeroImage className="w-full h-full object-contain" />
           </div>
         </div>

@@ -14,7 +14,7 @@ export async function setupNative() {
   try {
     const { StatusBar, Style } = await import('@capacitor/status-bar')
     await StatusBar.setStyle({ style: Style.Dark })
-    await StatusBar.setBackgroundColor({ color: '#1d33d4' })
+    await StatusBar.setBackgroundColor({ color: '#be185d' })
     await StatusBar.setOverlaysWebView({ overlay: false })
   } catch {
     /* plagin mavjud bo'lmasa — e'tiborsiz qoldiriladi */

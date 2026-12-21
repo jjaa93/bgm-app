@@ -18,7 +18,7 @@ const TONE: Record<StatusLevel, { c: string; bg: string }> = {
 
 export default function CoachPanel() {
   const nav = useNavigate()
-  const { state, setAthlete } = useStore()
+  const { state, setAthlete, settings } = useStore()
   const [tab, setTab] = useState<'guruh' | 'individual'>('guruh')
 
   const rows = useMemo(() => {
@@ -30,6 +30,14 @@ export default function CoachPanel() {
       .map((a) => athleteStatus(a, state.sessions, from, today, pFrom, pTo))
       .sort((a, b) => b.weeklyAU - a.weeklyAU)
   }, [state.athletes, state.sessions])
+
+  // Taqqoslash chizig'i: guruhdagi eng ko'p uchraydigan daraja bo'yicha baza
+  const refLevel = (() => {
+    const c: Record<string, number> = {}
+    for (const a of state.athletes) c[a.level] = (c[a.level] ?? 0) + 1
+    return Object.entries(c).sort((x, y) => y[1] - x[1])[0]?.[0] ?? '2-daraja'
+  })()
+  const refAU = settings.baseAU[refLevel] ?? 2200
 
   const needsAttention = rows.filter((r) => r.status !== 'optimal')
   const groupAvgIndex = avg(rows.map((r) => r.avgIndex))
@@ -96,7 +104,7 @@ export default function CoachPanel() {
                         formatter={(v: number) => [`${v.toLocaleString('uz')} AU`, 'Haftalik']}
                         labelFormatter={(_, p) => p?.[0]?.payload?.full ?? ''}
                       />
-                      <ReferenceLine y={3600} stroke="#94a3b8" strokeDasharray="4 4" />
+                      <ReferenceLine y={refAU} stroke="#94a3b8" strokeDasharray="4 4" />
                       <Bar isAnimationActive={false} dataKey="au" radius={[6, 6, 0, 0]} maxBarSize={28}>
                         {chart.map((c, i) => <Cell key={i} fill={c.color} />)}
                       </Bar>
@@ -104,7 +112,8 @@ export default function CoachPanel() {
                   </ResponsiveContainer>
                 </div>
                 <p className="text-[11px] text-slate-500 text-center">
-                  Uzuq chiziq — 1-daraja uchun bazaviy haftalik reja (3 600 AU)
+                  Uzuq chiziq — {refLevel} uchun bazaviy haftalik reja
+                  ({refAU.toLocaleString('uz')} AU)
                 </p>
               </Card>
             </div>
