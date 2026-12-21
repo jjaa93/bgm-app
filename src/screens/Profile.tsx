@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Users, FileBarChart, BookOpen, RotateCcw, LogOut, ChevronRight,
-  UserCircle, Info, Download, ShieldCheck, Cloud, CloudOff,
+  UserCircle, Info, Download, ShieldCheck, Cloud, CloudOff, Award,
 } from 'lucide-react'
 import { ROLE_LABELS } from '../lib/auth'
+import { APP_NAME, CERTIFICATE, APP_VERSION } from '../lib/brand'
 import { useStore } from '../store'
 import { TopBar, Card, SectionTitle, Avatar, Badge } from '../components/ui'
 import { sessionsInRange, calcSRPE, todayISO, addDays, sum } from '../lib/model'
@@ -199,9 +200,38 @@ export default function Profile() {
           </button>
         </div>
 
-        <p className="text-center text-[10.5px] text-slate-400 pt-2">
-          BGM-Yuklama · 1.0.0
-        </p>
+        {/* Dastur haqida */}
+        <div>
+          <SectionTitle>Dastur haqida</SectionTitle>
+          <Card>
+            <div className="flex items-start gap-2.5">
+              <Award size={18} className="text-brand-700 mt-0.5 shrink-0" />
+              <p className="text-[12.5px] font-semibold text-slate-900 leading-snug">
+                {APP_NAME}
+              </p>
+            </div>
+
+            <div className="mt-3 pt-3 border-t border-slate-100 space-y-2 text-[12px]">
+              <KV k="Guvohnoma raqami" v={`№ ${CERTIFICATE.number}`} />
+              <KV k="Ro'yxatdan o'tkazilgan" v={CERTIFICATE.registeredAt} />
+              <KV k="Talabnoma raqami" v={CERTIFICATE.applicationNo} />
+              <KV k="Versiya" v={APP_VERSION} />
+            </div>
+
+            <div className="mt-3 pt-3 border-t border-slate-100">
+              <p className="text-[11px] text-slate-500 mb-1.5">Mualliflar va huquq egalari</p>
+              <ul className="space-y-1">
+                {CERTIFICATE.holders.map((h) => (
+                  <li key={h} className="text-[12px] text-slate-800">{h}</li>
+                ))}
+              </ul>
+            </div>
+
+            <p className="text-[10.5px] text-slate-400 mt-3 pt-3 border-t border-slate-100 leading-relaxed">
+              {CERTIFICATE.authority} · {CERTIFICATE.registry}
+            </p>
+          </Card>
+        </div>
       </div>
     </div>
   )

@@ -1,12 +1,19 @@
 /**
  * Demo ma'lumotlar generatori.
- * 8 ta sportchi × 4 haftalik mezotsikl (3+1 modeli) bo'yicha mashg'ulot tarixi.
- * Generator determinlashtirilgan (seed = sportchi indeksi), shuning uchun
- * har safar bir xil ma'lumot hosil bo'ladi — himoya va taqdimot uchun qulay.
+ *
+ * Guruh: 10–12 yoshli badiiy gimnastikachilar, o'quv-mashq guruhi.
+ * Rejim: haftasiga 4 ta mashg'ulot (dushanba, seshanba, payshanba, juma),
+ *        har biri 1 soat 35 daqiqa (95 daqiqa).
+ *
+ * Davomiylik qat'iy bo'lgani uchun yuklama farqi RPE orqali beriladi:
+ *   sRPE = 95 × RPE,  shuning uchun  RPE = maqsadli AU / 95.
+ *
+ * Generator determinlashtirilgan — ma'lumot har safar bir xil chiqadi.
  */
 
 import type { Athlete, Session, SessionType } from './types'
 import { microcycle, mesocycle, mesocycleWeekIndex, addDays, weekStart, todayISO } from './model'
+import { getSettings } from './settings'
 
 /** Determinlashtirilgan pseudo-tasodifiy generator (mulberry32) */
 function rng(seed: number) {
@@ -25,19 +32,19 @@ interface Spec {
   fullName: string
   age: number
   level: Athlete['level']
-  /** Sportchi profili: yuklamaga javob tipi */
+  /** Yuklamaga javob berish tipi */
   profile: 'optimal' | 'yuqori' | 'past' | 'diqqat'
 }
 
 const SPECS: Spec[] = [
-  { fullName: 'Saidova Dilnoza',     age: 14, level: '1-daraja', profile: 'optimal' },
-  { fullName: 'Rahimova Malika',     age: 13, level: '2-daraja', profile: 'diqqat' },
-  { fullName: 'To\'xtayeva Zilola',  age: 15, level: '1-daraja', profile: 'optimal' },
-  { fullName: 'Azimova Sevinch',     age: 14, level: 'NSU',      profile: 'yuqori' },
-  { fullName: 'Karimova Lola',       age: 13, level: '2-daraja', profile: 'optimal' },
-  { fullName: 'Yusupova Nilufar',    age: 15, level: 'NSU',      profile: 'optimal' },
-  { fullName: 'Nazarova Shahlo',     age: 12, level: '3-daraja', profile: 'past' },
-  { fullName: 'Ergasheva Madina',    age: 14, level: '1-daraja', profile: 'diqqat' },
+  { fullName: 'Saidova Dilnoza',     age: 12, level: '2-daraja', profile: 'optimal' },
+  { fullName: 'Rahimova Malika',     age: 11, level: '3-daraja', profile: 'diqqat' },
+  { fullName: 'To\u2018xtayeva Zilola', age: 12, level: '1-daraja', profile: 'optimal' },
+  { fullName: 'Azimova Sevinch',     age: 12, level: '2-daraja', profile: 'yuqori' },
+  { fullName: 'Karimova Lola',       age: 10, level: '3-daraja', profile: 'optimal' },
+  { fullName: 'Yusupova Nilufar',    age: 11, level: '2-daraja', profile: 'optimal' },
+  { fullName: 'Nazarova Shahlo',     age: 10, level: '3-daraja', profile: 'past' },
+  { fullName: 'Ergasheva Madina',    age: 11, level: '2-daraja', profile: 'diqqat' },
 ]
 
 function initials(name: string) {
@@ -46,56 +53,98 @@ function initials(name: string) {
 }
 
 export function buildAthletes(): Athlete[] {
+  const st = getSettings()
   const year = new Date().getFullYear()
   return SPECS.map((s, i) => ({
     id: `a${i + 1}`,
     fullName: s.fullName,
     birthYear: year - s.age,
     age: s.age,
-    group: 'O\'quv-mashq guruhi',
+    group: 'O\u2018quv-mashq guruhi',
     level: s.level,
-    restingHR: 60 + Math.round(rng(100 + i)() * 10),
-    // Individual mos yozuvlar: yoshi va darajasiga qarab
-    sRPERef: s.level === 'NSU' || s.level === 'SU' ? 1100 : s.level === '1-daraja' ? 1000 : 900,
-    weeklyBaseAU:
-      s.level === 'NSU' || s.level === 'SU' ? 4000
-      : s.level === '1-daraja' ? 3600
-      : s.level === '2-daraja' ? 3200
-      : 2800,
+    restingHR: 70 + Math.round(rng(100 + i)() * 10),
+    sRPERef: st.sRPERef[s.level] ?? 760,
+    weeklyBaseAU: st.baseAU[s.level] ?? 2200,
     avatarColor: AVATARS[i % AVATARS.length],
     initials: initials(s.fullName),
   }))
 }
 
-/** Kun turiga mos mashg'ulot turi */
+/**
+ * Hafta kunlariga mos mashg'ulot turi.
+ * Indeks: 0 = dushanba … 6 = yakshanba. Dam olish kunlari ishlatilmaydi.
+ */
 const DAY_TYPE: SessionType[] = [
-  'Texnika', 'MJT', 'Xoreografiya', 'Kombinatsiya', 'MJT', 'Musobaqa modeli', 'Tiklanish',
+  'Texnika',       // Du — UJT + texnika asoslari
+  'MJT',           // Se — maxsus jismoniy tayyorgarlik + element
+  'Tiklanish',     // Ch — dam olish
+  'Xoreografiya',  // Pa — xoreografiya + egiluvchanlik
+  'Kombinatsiya',  // Ju — kombinatsiya + nazorat
+  'Tiklanish',     // Sh — dam olish
+  'Tiklanish',     // Ya — dam olish
 ]
-
-/** Kun bo'yicha bazaviy RPE (mikrotsikldan) */
-const DAY_RPE = [5.5, 7, 3.5, 6.5, 5.5, 7.5, 0]
 
 /** Profil bo'yicha tuzatishlar */
 const PROFILE_ADJ = {
-  optimal: { rpe: 0,    rec: 0,    dur: 0,   err: 0 },
-  diqqat:  { rpe: +0.8, rec: -0.7, dur: +8,  err: +1 },
-  yuqori:  { rpe: +1.6, rec: -1.4, dur: +18, err: +2 },
-  past:    { rpe: -1.2, rec: +0.4, dur: -20, err: +1 },
+  optimal: { rpe: 0,    rec: 0,    err: 0 },
+  diqqat:  { rpe: +0.7, rec: -0.7, err: +1 },
+  yuqori:  { rpe: +1.4, rec: -1.4, err: +2 },
+  past:    { rpe: -1.0, rec: +0.4, err: +1 },
 } as const
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 
-/**
- * 4 haftalik mezotsikl bo'yicha seanslar yaratadi.
- * Oxirgi hafta — joriy hafta (bugungi kungacha).
- */
+/** Bitta kun uchun seans yaratish — umumiy mantiq */
+function makeSession(
+  ath: Athlete,
+  date: string,
+  dayIndex: number,
+  share: number,
+  weekPercent: number,
+  rand: () => number,
+  adj: { rpe: number; rec: number; err: number },
+  painFlag = false,
+): Session {
+  const minutes = getSettings().sessionMinutes
+  const jitter = (k: number) => (rand() - 0.5) * 2 * k
+
+  // Davomiylik qat'iy, shuning uchun RPE maqsadli yuklamadan chiqariladi
+  const targetAU = ath.weeklyBaseAU * weekPercent * share
+  const rpe = clamp(Math.round(targetAU / minutes + adj.rpe + jitter(0.4)), 1, 10)
+
+  const recovery = clamp(Math.round(4.3 - (weekPercent - 0.9) * 2.5 + adj.rec + jitter(0.6)), 1, 5)
+  const hrMaxV = getSettings().hrMaxConst - ath.age
+  const hrPct = rpe <= 3 ? 0.56 : rpe <= 5 ? 0.68 : rpe <= 7 ? 0.82 : 0.91
+
+  return {
+    id: `s_${ath.id}_${date}`,
+    athleteId: ath.id,
+    date,
+    duration: minutes,
+    rpe,
+    avgHR: Math.round(hrMaxV * (hrPct + jitter(0.02))),
+    intensityCoef: clamp(Math.round(rpe / 2.2 + jitter(0.5)), 1, 5),
+    recovery,
+    physicalLoad: clamp(Math.round(rpe / 2.1 + jitter(0.5)), 1, 5),
+    technicalLoad: clamp(
+      Math.round((DAY_TYPE[dayIndex] === 'Texnika' || DAY_TYPE[dayIndex] === 'Kombinatsiya' ? 4 : 2.8) + jitter(0.7)),
+      1, 5,
+    ),
+    sleep: clamp(Math.round(recovery + jitter(0.9)), 1, 5),
+    fatigue: clamp(Math.round(6 - recovery + jitter(0.6)), 1, 5),
+    technicalErrors: clamp(Math.round(3 + (rpe - 5) * 0.55 + adj.err + jitter(1.2) - recovery * 0.35), 0, 9),
+    painFlag,
+    type: DAY_TYPE[dayIndex],
+  }
+}
+
+/** 4 haftalik mezotsikl bo'yicha butun guruh uchun seanslar */
 export function buildSessions(athletes: Athlete[]): Session[] {
   const out: Session[] = []
   const today = todayISO()
-  const thisWeekMonday = weekStart(today)
-  // 4-haftalik tsikl: 3 hafta oldindan + joriy hafta
-  const cycleStart = addDays(thisWeekMonday, -21)
+  const cycleStart = addDays(weekStart(today), -21)
   const weeks = mesocycle()
+  const micro = microcycle()
 
   athletes.forEach((ath, ai) => {
     const rand = rng(2026 + ai * 977)
@@ -103,66 +152,16 @@ export function buildSessions(athletes: Athlete[]): Session[] {
 
     for (let wi = 0; wi < 4; wi++) {
       const weekMonday = addDays(cycleStart, wi * 7)
-      // Hafta foizi taqvim bo'yicha aniqlanadi — ilovadagi reja bilan bir xil
       const w = weeks[mesocycleWeekIndex(weekMonday)]
 
-      microcycle().forEach((day, di) => {
+      micro.forEach((day, di) => {
         if (day.rest) return
         const date = addDays(weekMonday, di)
-        if (date > today) return // kelajak sanalar yaratilmaydi
+        if (date > today) return
 
-        const jitter = (k: number) => (rand() - 0.5) * 2 * k
-
-        // Haftalik yuklama foizi RPE va davomiylikka ta'sir qiladi
-        const wf = w.percent
-
-        const rpe = clamp(Math.round(DAY_RPE[di] * (0.88 + wf * 0.14) + adj.rpe + jitter(0.8)), 1, 10)
-
-        // Davomiylik rejalashtirilgan yuklamadan kelib chiqadi:
-        //   kunlik maqsad AU = haftalik baza × hafta foizi × kun ulushi
-        //   davomiylik = maqsad AU / RPE  (sRPE = davomiylik × RPE formulasining teskarisi)
-        // Shu tufayli haqiqiy haftalik AU mezotsikl rejasiga mos tushadi.
-        const targetAU = ath.weeklyBaseAU * wf * day.share
-        const rawDur = (targetAU / Math.max(rpe, 1)) * (1 + jitter(0.07)) + adj.dur
-        const duration = clamp(Math.round(rawDur / 5), 12, 36) * 5
-        const intensityCoef = clamp(Math.round(rpe / 2.2 + jitter(0.5)), 1, 5)
-        const recovery = clamp(Math.round(4.2 - (wf - 0.9) * 2.5 + adj.rec + jitter(0.6)), 1, 5)
-        const sleep = clamp(Math.round(recovery + jitter(0.9)), 1, 5)
-        const fatigue = clamp(Math.round(6 - recovery + jitter(0.6)), 1, 5)
-        const physicalLoad = clamp(Math.round(rpe / 2.1 + jitter(0.5)), 1, 5)
-        const technicalLoad = clamp(
-          Math.round((DAY_TYPE[di] === 'Texnika' || DAY_TYPE[di] === 'Kombinatsiya' ? 4.2 : 2.8) + jitter(0.7)),
-          1, 5,
-        )
-        const technicalErrors = clamp(
-          Math.round(3 + (rpe - 5) * 0.55 + adj.err + jitter(1.2) - recovery * 0.35),
-          0, 9,
-        )
-        // Maksimal pulsning foizi zonaga mos keladi
-        const hrMaxV = 220 - ath.age
-        const hrPct = rpe <= 3 ? 0.56 : rpe <= 5 ? 0.68 : rpe <= 7 ? 0.82 : 0.92
-        const avgHR = Math.round(hrMaxV * (hrPct + jitter(0.02)))
-
-        const painFlag =
-          SPECS[ai].profile === 'yuqori' && wi === 2 && di === 5 ? true : rand() < 0.012
-
-        out.push({
-          id: `s_${ath.id}_${date}`,
-          athleteId: ath.id,
-          date,
-          duration,
-          rpe,
-          avgHR,
-          intensityCoef,
-          recovery,
-          physicalLoad,
-          technicalLoad,
-          sleep,
-          fatigue,
-          technicalErrors,
-          painFlag,
-          type: DAY_TYPE[di],
-        })
+        // Bitta sportchida uchinchi haftada og'riq belgisi — 5-qoidani ko'rsatish uchun
+        const pain = SPECS[ai].profile === 'yuqori' && wi === 2 && di === 4
+        out.push(makeSession(ath, date, di, day.share, w.percent, rand, adj, pain))
       })
     }
   })
@@ -170,58 +169,28 @@ export function buildSessions(athletes: Athlete[]): Session[] {
   return out.sort((a, b) => a.date.localeCompare(b.date))
 }
 
-export function buildSeed() {
-  const athletes = buildAthletes()
-  return { athletes, sessions: buildSessions(athletes) }
-}
-
-
 /**
- * Bitta sportchi uchun namunaviy mashg'ulot tarixi.
- * Yangi ro'yxatdan o'tgan foydalanuvchi ekranlarni bo'sh ko'rmasligi uchun.
+ * Bitta sportchi uchun namunaviy tarix —
+ * yangi ro'yxatdan o'tgan foydalanuvchi ekranlarni bo'sh ko'rmasligi uchun.
  */
 export function buildSessionsForAthlete(ath: Athlete, weeksBack = 2): Session[] {
   const out: Session[] = []
   const today = todayISO()
-  const thisMonday = weekStart(today)
-  const start = addDays(thisMonday, -7 * (weeksBack - 1))
+  const start = addDays(weekStart(today), -7 * (weeksBack - 1))
   const weeks = mesocycle()
+  const micro = microcycle()
   const rand = rng(ath.id.split('').reduce((a, c) => a + c.charCodeAt(0), 7))
+  const adj = PROFILE_ADJ.optimal
 
   for (let wi = 0; wi < weeksBack; wi++) {
     const weekMonday = addDays(start, wi * 7)
     const w = weeks[mesocycleWeekIndex(weekMonday)]
 
-    microcycle().forEach((day, di) => {
+    micro.forEach((day, di) => {
       if (day.rest) return
       const date = addDays(weekMonday, di)
       if (date > today) return
-
-      const jitter = (k: number) => (rand() - 0.5) * 2 * k
-      const rpe = clamp(Math.round(DAY_RPE[di] * (0.88 + w.percent * 0.14) + jitter(0.8)), 1, 10)
-      const targetAU = ath.weeklyBaseAU * w.percent * day.share
-      const duration = clamp(Math.round((targetAU / Math.max(rpe, 1)) * (1 + jitter(0.07)) / 5), 12, 36) * 5
-      const recovery = clamp(Math.round(4.2 - (w.percent - 0.9) * 2.5 + jitter(0.6)), 1, 5)
-      const hrMaxV = 220 - ath.age
-      const hrPct = rpe <= 3 ? 0.56 : rpe <= 5 ? 0.68 : rpe <= 7 ? 0.82 : 0.92
-
-      out.push({
-        id: `s_${ath.id}_${date}`,
-        athleteId: ath.id,
-        date,
-        duration,
-        rpe,
-        avgHR: Math.round(hrMaxV * (hrPct + jitter(0.02))),
-        intensityCoef: clamp(Math.round(rpe / 2.2 + jitter(0.5)), 1, 5),
-        recovery,
-        physicalLoad: clamp(Math.round(rpe / 2.1 + jitter(0.5)), 1, 5),
-        technicalLoad: clamp(Math.round((DAY_TYPE[di] === 'Texnika' ? 4.2 : 2.8) + jitter(0.7)), 1, 5),
-        sleep: clamp(Math.round(recovery + jitter(0.9)), 1, 5),
-        fatigue: clamp(Math.round(6 - recovery + jitter(0.6)), 1, 5),
-        technicalErrors: clamp(Math.round(3 + (rpe - 5) * 0.55 + jitter(1.2) - recovery * 0.35), 0, 9),
-        painFlag: false,
-        type: DAY_TYPE[di],
-      })
+      out.push(makeSession(ath, date, di, day.share, w.percent, rand, adj))
     })
   }
   return out.sort((a, b) => a.date.localeCompare(b.date))
@@ -229,23 +198,27 @@ export function buildSessionsForAthlete(ath: Athlete, weeksBack = 2): Session[] 
 
 /** Yangi sportchi yozuvini yaratish */
 export function makeAthlete(
-  fullName: string, age: number, level: Athlete['level'], group = "O'quv-mashq guruhi",
+  fullName: string, age: number, level: Athlete['level'],
+  group = 'O\u2018quv-mashq guruhi',
 ): Athlete {
+  const st = getSettings()
   const year = new Date().getFullYear()
-  const id = 'a_' + Math.random().toString(36).slice(2, 9)
-  const base: Record<string, number> = { '3-daraja': 2800, '2-daraja': 3200, '1-daraja': 3600, NSU: 4000, SU: 4200 }
-  const ref: Record<string, number> = { '3-daraja': 900, '2-daraja': 900, '1-daraja': 1000, NSU: 1100, SU: 1100 }
   return {
-    id,
+    id: 'a_' + Math.random().toString(36).slice(2, 9),
     fullName: fullName.trim(),
     birthYear: year - age,
     age,
     group,
     level,
-    restingHR: 64,
-    sRPERef: ref[level] ?? 1000,
-    weeklyBaseAU: base[level] ?? 3200,
+    restingHR: 74,
+    sRPERef: st.sRPERef[level] ?? 760,
+    weeklyBaseAU: st.baseAU[level] ?? 2200,
     avatarColor: AVATARS[Math.floor(Math.random() * AVATARS.length)],
     initials: initials(fullName),
   }
+}
+
+export function buildSeed() {
+  const athletes = buildAthletes()
+  return { athletes, sessions: buildSessions(athletes) }
 }

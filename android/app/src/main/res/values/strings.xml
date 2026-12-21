@@ -1,7 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BGM-Yuklama</string>
-    <string name="title_activity_main">BGM-Yuklama</string>
+    <!-- Nom O'zbekiston Respublikasi Adliya vazirligi guvohnomasidan
+         olingan (№ DGU 71337). Ikonka ostida Android uni qisqartirib
+         ko'rsatadi, to'liq nom ilovaning kirish ekranida turadi. -->
+    <string name="app_name">Badiiy gimnastika mashg‘ulot yuklamasini optimallashtirish monitoringini amalga oshiruvchi mobil ilova</string>
+    <string name="title_activity_main">Badiiy gimnastika mashg‘ulot yuklamasini optimallashtirish monitoringini amalga oshiruvchi mobil ilova</string>
     <string name="package_name">uz.sport.bgmyuklama</string>
     <string name="custom_url_scheme">uz.sport.bgmyuklama</string>
 </resources>

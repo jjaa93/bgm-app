@@ -218,10 +218,10 @@ function AthletesTab() {
   const [adding, setAdding] = useState(false)
   const [confirmDel, setConfirmDel] = useState<string | null>(null)
 
-  const [form, setForm] = useState({ fullName: '', age: 14, level: '2-daraja' as Athlete['level'], withSample: true })
+  const [form, setForm] = useState({ fullName: '', age: 11, level: '2-daraja' as Athlete['level'], withSample: true })
 
   function startAdd() {
-    setForm({ fullName: '', age: 14, level: '2-daraja', withSample: true })
+    setForm({ fullName: '', age: 11, level: '2-daraja', withSample: true })
     setAdding(true); setEditing(null)
   }
 
@@ -362,7 +362,7 @@ function AthleteForm({ form, setForm, showSample }: {
           value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <Num label="Yoshi" value={form.age} onChange={(v) => setForm({ ...form, age: v })} min={7} max={30} />
+        <Num label="Yoshi" value={form.age} onChange={(v) => setForm({ ...form, age: v })} min={7} max={20} />
         <div>
           <label className="text-[11px] text-slate-500 block mb-1">Darajasi</label>
           <select className="input !py-2 !text-sm" value={form.level}
@@ -510,6 +510,8 @@ function ModelTab() {
           ))}
           <Num label="HRmax doimiysi" value={draft.hrMaxConst} min={180} max={230}
             onChange={(v) => set((d) => { d.hrMaxConst = v })} />
+          <Num label="Mashg'ulot davomiyligi (daq)" value={draft.sessionMinutes} min={20} max={240} step={5}
+            onChange={(v) => set((d) => { d.sessionMinutes = v })} />
         </div>
       </Card>
 

@@ -1,10 +1,29 @@
-# BGM-Yuklama
+# Badiiy gimnastika mashg‘ulot yuklamasini optimallashtirish monitoringini amalga oshiruvchi mobil ilova
 
-**Badiiy gimnastikachilarning mashg'ulot yuklamalarini individual-differensial optimallashtirish tizimi**
+O‘zbekiston Respublikasi Adliya vazirligi guvohnomasi **№ DGU 71337**
+(Dasturiy mahsulotlar davlat reyestrida 04.12.2026 y. ro‘yxatdan o‘tkazilgan).
 
-O'quv-mashq guruhidagi badiiy gimnastikachilarning mashg'ulot yuklamasini hisoblash,
+Huquq egalari va mualliflar: Raxmonova Mohinur Rasuljon qizi;
+Xamidjonov Abdulaziz Usubjon o‘g‘li; Sobirova Laylo Baxromovna.
+
+O‘quv-mashq guruhidagi badiiy gimnastikachilarning mashg‘ulot yuklamasini hisoblash,
 zonalashtirish, monitoring qilish va qaror qabul qilish algoritmi asosida tuzatib borish
-uchun mo'ljallangan mobil ilova.
+uchun mo‘ljallangan mobil ilova.
+
+> `bgm-app` — bu repozitoriyning texnik nomi. Ekranda faqat yuqoridagi
+> rasmiy nom ko‘rsatiladi.
+
+## Guruh rejimi
+
+| Parametr | Qiymat |
+|---|---|
+| Sportchilar yoshi | 10–12 |
+| Mashg‘ulot kunlari | Dushanba, seshanba, payshanba, juma (haftasiga 4 kun) |
+| Dam olish kunlari | Chorshanba, shanba, yakshanba |
+| Bitta mashg‘ulot | 1 soat 35 daqiqa (95 daqiqa) |
+| Haftalik bazaviy yuklama | 1 900–2 800 AU (darajaga qarab) |
+
+Bu qiymatlarning barchasi admin panelning **Model** bo‘limidan o‘zgartiriladi.
 
 Bitta kod bazasidan ikki mahsulot chiqadi:
 
@@ -167,9 +186,13 @@ Olingan koeffitsiyent keyingi haftalik rejaga avtomatik qo'llanadi — modeldagi
 ### 4.6. Mezotsikl (3+1 modeli) va mikrotsikl
 
 Haftalar: 90% → 100% → 105–110% → 70–80%. Bazaviy haftalik yuklama sportchining
-darajasiga bog'liq (3-daraja 2 800 AU … NSU 4 000 AU).
+darajasiga bog‘liq (3-daraja 1 900 AU … SU 2 800 AU).
 
-Haftalik taqsimot: Du 15% · Se 19% · Ch 8% · Pa 18% · Ju 16% · Sh 24% · Ya dam olish.
+Haftalik taqsimot: Du 22% · Se 26% · Pa 22% · Ju 30%.
+Chorshanba, shanba va yakshanba — dam olish kunlari.
+
+Davomiylik qat‘iy (95 daqiqa) bo‘lgani uchun kunlar o‘rtasidagi yuklama farqi
+RPE orqali beriladi: `sRPE = 95 × RPE`.
 
 ---
 
@@ -306,7 +329,30 @@ Himoya uchun **debug APK yetarli** — u ham telefonda to'liq ishlaydi.
 
 ---
 
-## 8. Ma'lumotlar
+## 8. Kirish ekranidagi suratni almashtirish
+
+Kirish ekranida standart holatda chizma tasvir turadi. Haqiqiy surat qo‘yish uchun
+faylni shu nom bilan `public/` papkasiga joylashtiring:
+
+```
+public/gimnastka.jpg
+```
+
+Tavsiya: vertikal surat (masalan 1000×1400 piksel), JPG, 500 KB gacha.
+Fayl qo‘yilishi bilan ilova uni avtomatik ko‘rsatadi — kodga tegish shart emas.
+Fayl bo‘lmasa yoki ochilmasa, chizma tasvirga qaytadi.
+
+```bash
+cp ~/Downloads/surat.jpg public/gimnastka.jpg
+npm run build
+git add -A && git commit -m "Kirish ekrani surati" && git push
+```
+
+> Surat boshqa shaxsga tegishli bo‘lsa, undan (voyaga yetmagan bo‘lsa —
+> ota-onasidan) yozma rozilik olinishi kerak. Litsenziyalangan stock surat ham
+> mos keladi.
+
+## 9. Ma'lumotlar
 
 Ilova birinchi ochilganda **8 ta sportchi** va ularning **4 haftalik mezotsikl**
 bo'yicha mashg'ulot tarixi avtomatik yaratiladi. Generator determinlashtirilgan,
@@ -318,7 +364,11 @@ Ma'lumotni boshqa qurilmaga ko'chirish uchun Hisobot ekranidan Excel eksport qil
 
 ---
 
-## 9. Litsenziya va mualliflik
+## 10. Litsenziya va mualliflik
 
-Ilmiy model muallifi tomonidan ishlab chiqilgan. Dasturiy ta'minot ilmiy-tadqiqot
-va o'quv maqsadlarida foydalanish uchun.
+Dastur O‘zbekiston Respublikasining "Elektron hisoblash mashinalari uchun yaratilgan
+dasturlar va ma‘lumotlar bazalarining huquqiy himoyasi to‘g‘risida"gi Qonuniga asosan
+ro‘yxatdan o‘tkazilgan: guvohnoma № DGU 71337, 04.12.2026 y.
+
+Huquq egalari: Raxmonova Mohinur Rasuljon qizi; Xamidjonov Abdulaziz Usubjon o‘g‘li;
+Sobirova Laylo Baxromovna.

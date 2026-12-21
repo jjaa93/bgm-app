@@ -59,6 +59,8 @@ export interface AppSettings {
   sRPERef: Record<string, number>
   /** Maksimal pulsni hisoblash: HRmax = hrMaxConst − yosh */
   hrMaxConst: number
+  /** Bitta mashg'ulotning standart davomiyligi (daqiqa) */
+  sessionMinutes: number
   /** Mezotsikl haftalari */
   meso: MesoWeekSetting[]
   /** Haftalik mikrotsikl */
@@ -97,9 +99,11 @@ export const DEFAULT_SETTINGS: AppSettings = {
     { max: 1.01, label: 'Haddan tashqari',  color: '#dc2626', bg: '#fee2e2', description: 'Yuklama ruxsat etilgan chegaradan yuqori — kamaytirish zarur.' },
   ],
 
-  baseAU: { '3-daraja': 2800, '2-daraja': 3200, '1-daraja': 3600, 'NSU': 4000, 'SU': 4200 },
-  sRPERef: { '3-daraja': 900, '2-daraja': 900, '1-daraja': 1000, 'NSU': 1100, 'SU': 1100 },
+  // 10–12 yoshli guruh: haftasiga 4 ta mashg'ulot × 95 daqiqa
+  baseAU: { '3-daraja': 1900, '2-daraja': 2200, '1-daraja': 2450, 'NSU': 2650, 'SU': 2800 },
+  sRPERef: { '3-daraja': 720, '2-daraja': 760, '1-daraja': 800, 'NSU': 850, 'SU': 900 },
   hrMaxConst: 220,
+  sessionMinutes: 95,
 
   meso: [
     { week: 1, percentLabel: '90%',      percent: 0.90,  goal: 'Moslashuv',              color: '#60a5fa' },
@@ -108,14 +112,17 @@ export const DEFAULT_SETTINGS: AppSettings = {
     { week: 4, percentLabel: '70–80%',   percent: 0.775, goal: 'Tiklanish + nazorat',    color: '#a78bfa' },
   ],
 
+  // Mashg'ulot kunlari: dushanba, seshanba, payshanba, juma.
+  // Ulushlar yig'indisi 1,00. Davomiylik qat'iy (95 daq), shuning uchun
+  // kunlar o'rtasidagi farq RPE orqali beriladi.
   micro: [
-    { short: 'Du', name: 'Dushanba',   intensity: 'O\'rtacha', rpe: 'RPE 5–6', content: 'JTT + texnika',            color: '#8b5cf6', share: 0.15 },
-    { short: 'Se', name: 'Seshanba',   intensity: 'Yuqori',    rpe: 'RPE 7',   content: 'Maxsus JTT + element',     color: '#ec4899', share: 0.19 },
-    { short: 'Ch', name: 'Chorshanba', intensity: 'Yengil',    rpe: 'RPE 3–4', content: 'Xoreografiya + tiklanish', color: '#06b6d4', share: 0.08 },
-    { short: 'Pa', name: 'Payshanba',  intensity: 'Yuqori',    rpe: 'RPE 6–7', content: 'Kombinatsiya',             color: '#f59e0b', share: 0.18 },
-    { short: 'Ju', name: 'Juma',       intensity: 'O\'rtacha', rpe: 'RPE 5–6', content: 'Maxsus tayyorgarlik',      color: '#3b82f6', share: 0.16 },
-    { short: 'Sh', name: 'Shanba',     intensity: 'Yuqori',    rpe: 'RPE 7–8', content: 'Musobaqa modeli',          color: '#ef4444', share: 0.24 },
-    { short: 'Ya', name: 'Yakshanba',  intensity: 'Dam olish', rpe: '—',       content: 'Dam olish',                color: '#94a3b8', share: 0.00, rest: true },
+    { short: 'Du', name: 'Dushanba',   intensity: 'O\'rtacha', rpe: 'RPE 4\u20135', content: 'UJT + texnika asoslari',      color: '#8b5cf6', share: 0.22 },
+    { short: 'Se', name: 'Seshanba',   intensity: 'Yuqori',    rpe: 'RPE 6',         content: 'Maxsus JTT + element',        color: '#ec4899', share: 0.26 },
+    { short: 'Ch', name: 'Chorshanba', intensity: 'Dam olish', rpe: '\u2014',           content: 'Dam olish',                   color: '#94a3b8', share: 0.00, rest: true },
+    { short: 'Pa', name: 'Payshanba',  intensity: 'O\'rtacha', rpe: 'RPE 5',         content: 'Xoreografiya + egiluvchanlik', color: '#f59e0b', share: 0.22 },
+    { short: 'Ju', name: 'Juma',       intensity: 'Yuqori',    rpe: 'RPE 6\u20137',     content: 'Kombinatsiya + nazorat',      color: '#3b82f6', share: 0.30 },
+    { short: 'Sh', name: 'Shanba',     intensity: 'Dam olish', rpe: '\u2014',           content: 'Dam olish',                   color: '#94a3b8', share: 0.00, rest: true },
+    { short: 'Ya', name: 'Yakshanba',  intensity: 'Dam olish', rpe: '\u2014',           content: 'Dam olish',                   color: '#94a3b8', share: 0.00, rest: true },
   ],
 
   composition: [
@@ -129,20 +136,22 @@ export const DEFAULT_SETTINGS: AppSettings = {
 
   decisionFactors: { r1: 1.075, r2: 1.0, r3: 0.85, r4: 0.80, r5: 0.60 },
 
+  // 4 kunlik rejimda bitta mashg'ulot haftalik hajmning ~25% ini tashkil
+  // qiladi, shuning uchun chegaralar kengroq olingan
   statusThresholds: {
     riskRecovery: 3.0,
-    highRatio: 1.12,
+    highRatio: 1.25,
     highIndex: 0.80,
-    attentionRatio: 1.03,
+    attentionRatio: 1.08,
     attentionRecovery: 3.5,
     attentionIndex: 0.70,
-    lowRatio: 0.70,
+    lowRatio: 0.85,
   },
 }
 
 /* ──────────────────────────────────────────────────────────── */
 
-const KEY = 'bgm-yuklama-settings-v1'
+const KEY = 'bgm-yuklama-settings-v2'
 
 /** Node muhitida (tekshiruv skriptlari) localStorage bo'lmaydi */
 const store: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> =

@@ -7,7 +7,7 @@
 import type { AppState, Session, Athlete } from './types'
 import { buildSeed } from './seed'
 
-const KEY = 'bgm-yuklama-v1'
+const KEY = 'bgm-yuklama-v2'
 
 export function loadState(): AppState {
   try {

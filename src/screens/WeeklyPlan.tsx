@@ -10,7 +10,7 @@ import {
 
 export default function WeeklyPlan() {
   const nav = useNavigate()
-  const { state, athlete } = useStore()
+  const { state, athlete, settings } = useStore()
   const [tab, setTab] = useState<'hafta' | 'mezotsikl'>('hafta')
 
   const today = todayISO()
@@ -40,10 +40,9 @@ export default function WeeklyPlan() {
       const date = addDays(monday, i)
       const s = actual.find((x) => x.date === date)
       const actualAU = s ? calcSRPE(s.duration, s.rpe) : 0
-      // Rejadagi RPE o'rtachasidan davomiylikni chiqaramiz
-      const planRPE = Number(d.rpe.replace(/[^\d–-]/g, '').split(/[–-]/).filter(Boolean)
-        .reduce((a, b, _, arr) => a + Number(b) / arr.length, 0)) || 0
-      const planMinutes = planRPE ? Math.round(d.au / planRPE / 5) * 5 : 0
+      // Davomiylik qat'iy (sozlamadan), RPE esa rejadagi yuklamadan chiqadi
+      const planMinutes = d.rest ? 0 : settings.sessionMinutes
+      const planRPE = planMinutes ? Math.round((d.au / planMinutes) * 10) / 10 : 0
       return { ...d, date, session: s, actualAU, planMinutes, planRPE, isToday: date === today }
     })
 
@@ -51,7 +50,7 @@ export default function WeeklyPlan() {
       mWeek, wIdx, weeks, factor, decision, plannedWeekAU, rows,
       actualWeekAU: sum(rows.map((r) => r.actualAU)),
     }
-  }, [state.sessions, athlete, monday, today])
+  }, [state.sessions, athlete, monday, today, settings])
 
   const [selected, setSelected] = useState(() => {
     const i = microcycle().findIndex((_, idx) => addDays(monday, idx) === today)

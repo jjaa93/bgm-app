@@ -7,6 +7,7 @@ import {
 import { useStore } from '../store'
 import { TopBar, Card, ScorePicker, Badge } from '../components/ui'
 import { calcSRPE, calcBGMYKI, zoneByRPE, interpretIndex, todayISO, uid } from '../lib/model'
+import { getSettings } from '../lib/settings'
 import type { Session, SessionType } from '../lib/types'
 
 const TYPES: SessionType[] = [
@@ -22,7 +23,7 @@ export default function TrainingInput() {
   const { athlete, addSession } = useStore()
 
   const [date, setDate] = useState(todayISO())
-  const [duration, setDuration] = useState(120)
+  const [duration, setDuration] = useState(() => getSettings().sessionMinutes)
   const [rpe, setRpe] = useState(6)
   const [avgHR, setAvgHR] = useState(128)
   const [intensityCoef, setIntensity] = useState(4)
@@ -105,6 +106,10 @@ export default function TrainingInput() {
           <label className="field-label mb-2">
             <Clock size={15} className="text-brand-600" /> Mashg'ulot davomiyligi (daqiqa)
           </label>
+          <p className="text-[11px] text-slate-500 mb-2">
+            Standart: {getSettings().sessionMinutes} daqiqa (1 soat{' '}
+            {getSettings().sessionMinutes - 60} daqiqa)
+          </p>
           <div className="flex items-center gap-2">
             <button
               className="w-11 h-11 rounded-xl border border-slate-200 bg-white text-lg font-bold text-slate-600"

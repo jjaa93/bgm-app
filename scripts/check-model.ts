@@ -14,14 +14,14 @@ console.log('Sana oralig\'i:', sessions[0].date, '→', sessions[sessions.length
 const a = athletes[0]
 const demo: Session = {
   id: 'test', athleteId: a.id, date: todayISO(),
-  duration: 120, rpe: 6, avgHR: 128, intensityCoef: 4,
+  duration: 95, rpe: 6, avgHR: 128, intensityCoef: 4,
   recovery: 4, physicalLoad: 4, technicalLoad: 4, sleep: 4, fatigue: 2,
   technicalErrors: 2, painFlag: false, type: 'Texnika',
 }
 const r = evaluateSession(demo, a)
-console.log('\n— Nazorat misoli (120 daq, RPE 6, int. 4, tiklanish 4) —')
-console.log('  sRPE =', r.sRPE, 'AU   (kutilgan 720)')
-console.log('  TL   =', r.TL, '      (kutilgan 480)')
+console.log('\n— Nazorat misoli (95 daq, RPE 6, int. 4, tiklanish 4) —')
+console.log('  sRPE =', r.sRPE, 'AU   (kutilgan 570)')
+console.log('  TL   =', r.TL, '      (kutilgan 380)')
 console.log('  BGMYKI =', r.bgmyki, `(${r.interpretation.label})`)
 console.log('  Qismlar:', Object.entries(r.components).map(([k, v]) => `${k}=${v.toFixed(2)}`).join(' '))
 console.log('  Hissa yig\'indisi =', Object.values(r.contributions).reduce((x, y) => x + y, 0).toFixed(4))
@@ -43,13 +43,13 @@ for (const s of sessions) {
 console.log('  BGMYKI oralig\'i:', min.toFixed(2), '…', max.toFixed(2), min >= 0 && max <= 1 ? '✓' : '✗ XATO')
 
 // 4) Mezotsikl
-console.log('\n— 4 haftalik mezotsikl (baza 3000 AU) —')
-for (const w of mesocycle(3000))
+console.log('\n— 4 haftalik mezotsikl (baza 2200 AU) —')
+for (const w of mesocycle(2200))
   console.log(`  ${w.week}-hafta: ${w.percentLabel.padEnd(9)} ${w.auLabel.padEnd(11)} AU  ${w.goal}`)
 
 // 5) Haftalik taqsimot
-console.log('\n— Haftalik mikrotsikl taqsimoti (3000 AU) —')
-const dist = distributeWeek(3000)
+console.log('\n— Haftalik mikrotsikl taqsimoti (2200 AU) —')
+const dist = distributeWeek(2200)
 console.log('  ' + dist.map((d) => `${d.short}:${d.au}`).join('  '))
 console.log('  Jami:', sum(dist.map((d) => d.au)), 'AU')
 

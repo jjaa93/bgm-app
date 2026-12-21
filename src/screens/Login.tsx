@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useStore } from '../store'
-import GymnastArt from '../components/GymnastArt'
+import HeroImage from '../components/HeroImage'
+import { APP_NAME, CERTIFICATE } from '../lib/brand'
 import {
   Shield, ChevronLeft, Eye, EyeOff, AlertCircle, Loader2, Info, Download,
 } from 'lucide-react'
@@ -17,7 +18,7 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [fullName, setFullName] = useState('')
   const [role, setRole] = useState<Role>('sportchi')
-  const [age, setAge] = useState(14)
+  const [age, setAge] = useState(11)
   const [level, setLevel] = useState<Athlete['level']>('2-daraja')
   const [withSample, setWithSample] = useState(true)
 
@@ -38,28 +39,23 @@ export default function Login() {
   if (mode === 'start') {
     return (
       <div
-        className="flex-1 flex flex-col bg-gradient-to-b from-brand-600 via-brand-700 to-brand-900 text-white"
+        className="flex-1 flex flex-col overflow-y-auto bg-gradient-to-b from-brand-600 via-brand-700 to-brand-900 text-white"
         style={{ paddingTop: 'var(--safe-top)', paddingBottom: 'var(--safe-bottom)' }}
       >
-        <div className="px-6 pt-8">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-white/15 grid place-items-center backdrop-blur">
-              <Shield size={22} />
+        <div className="px-5 pt-7 shrink-0">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-xl bg-white/15 grid place-items-center backdrop-blur shrink-0 mt-0.5">
+              <Shield size={19} />
             </div>
-            <div className="leading-tight">
-              <h1 className="text-xl font-bold">Badiiy gimnastika</h1>
-              <p className="text-brand-200 text-[13px]">
-                Mashg'ulot yuklamasini optimallashtirish
-              </p>
-            </div>
+            <h1 className="text-[16px] font-bold leading-snug">{APP_NAME}</h1>
           </div>
         </div>
 
-        <div className="flex-1 grid place-items-center px-4 min-h-0 py-2">
-          <GymnastArt className="w-full max-w-[250px] h-auto drop-shadow-2xl" />
+        <div className="shrink-0 grid place-items-center px-6 py-4">
+          <HeroImage className="max-h-[38vh] max-w-[290px] w-auto h-auto" />
         </div>
 
-        <div className="px-6 pb-7 space-y-2.5">
+        <div className="px-6 pb-7 pt-1 space-y-2.5 mt-auto shrink-0">
           <p className="text-center text-brand-100 text-sm font-medium mb-4">
             Sog'lom sportchi — yuksak natija
           </p>
@@ -89,6 +85,11 @@ export default function Login() {
           >
             <Download size={13} /> Android ilovasini yuklab olish
           </a>
+
+          <p className="text-center text-[10.5px] text-brand-300 pt-2 leading-relaxed">
+            {CERTIFICATE.authority}<br />
+            Guvohnoma № {CERTIFICATE.number} · {CERTIFICATE.registeredAt}
+          </p>
         </div>
       </div>
     )
@@ -155,8 +156,8 @@ export default function Login() {
                 <div className="grid grid-cols-2 gap-3">
                   <Field label="Yoshi">
                     <input
-                      type="number" className="input tnum" value={age} min={7} max={30}
-                      onChange={(e) => setAge(Math.max(7, Math.min(30, +e.target.value || 0)))}
+                      type="number" className="input tnum" value={age} min={7} max={20}
+                      onChange={(e) => setAge(Math.max(7, Math.min(20, +e.target.value || 0)))}
                     />
                   </Field>
                   <Field label="Sport darajasi">

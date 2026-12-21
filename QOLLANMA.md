@@ -1,4 +1,8 @@
-# BGM-Yuklama — foydalanish qo'llanmasi
+# Badiiy gimnastika mashg‘ulot yuklamasini optimallashtirish monitoringini amalga oshiruvchi mobil ilova
+
+## Foydalanish qo‘llanmasi
+
+Guvohnoma № DGU 71337 · O‘zbekiston Respublikasi Adliya vazirligi · 04.12.2026 y.
 
 Bu hujjat loyiha egasi uchun. Dasturlash bilishni talab qilmaydi.
 
@@ -6,8 +10,19 @@ Bu hujjat loyiha egasi uchun. Dasturlash bilishni talab qilmaydi.
 
 ## 1. Ilova nima qiladi
 
-Badiiy gimnastikachining mashg'ulot ma'lumotini olib, uni **hisoblab**, **baholab**
-va **keyingi mashg'ulot uchun tavsiya berib** qaytaradi.
+Badiiy gimnastikachining mashg‘ulot ma‘lumotini olib, uni **hisoblab**, **baholab**
+va **keyingi mashg‘ulot uchun tavsiya berib** qaytaradi.
+
+Ilova quyidagi guruh rejimiga sozlangan:
+
+| Parametr | Qiymat |
+|---|---|
+| Sportchilar yoshi | 10–12 |
+| Mashg‘ulot kunlari | Dushanba, seshanba, payshanba, juma |
+| Dam olish | Chorshanba, shanba, yakshanba |
+| Bitta mashg‘ulot | 1 soat 35 daqiqa |
+
+Bu qiymatlarni Admin panel → Model bo‘limidan o‘zgartirish mumkin.
 
 Murabbiy kiritadi: mashg'ulot davomiyligi, RPE (zo'riqish bahosi), puls,
 tiklanish, uyqu, charchoq, texnik xatolar soni.
@@ -116,8 +131,9 @@ Agar RPE va puls bir-biriga mos kelmasa, ilova buni **o'zi aytadi** —
 buni alohida ta'kidlang.
 
 **4-qadam. Kalendar → haftalik reja.**
-3+1 mezotsikl, reja va bajarilgan yuklama nisbati. Oldingi mashg'ulot
-qarori keyingi hafta rejasiga avtomatik qo'llanganini ko'rsating.
+Haftasiga 4 ta mashg‘ulot, har biri 95 daqiqa; chorshanba, shanba va yakshanba —
+dam olish. 3+1 mezotsikl, reja va bajarilgan yuklama nisbati. Oldingi mashg‘ulot
+qarori keyingi hafta rejasiga avtomatik qo‘llanganini ko‘rsating.
 
 **5-qadam. Monitoring.**
 Indeks dinamikasi; yashil maydon — optimal oraliq. Pastda monitoring kartasi:
@@ -176,7 +192,25 @@ uzilsa, ilova **o'zi lokal rejimga o'tadi** va ishlashda davom etadi.
 
 ---
 
-## 10. Zaxira nusxa
+## 10. Kirish ekranidagi suratni almashtirish
+
+Kirish ekranidagi tasvirni haqiqiy surat bilan almashtirish uchun faylni
+loyihaning `public/` papkasiga `gimnastka.jpg` nomi bilan qo‘ying, so‘ng
+o‘zgarishni GitHub‘ga yuboring:
+
+```bash
+cp ~/Downloads/surat.jpg public/gimnastka.jpg
+npm run build
+git add -A && git commit -m "Kirish ekrani surati" && git push
+```
+
+Tavsiya: vertikal surat, taxminan 1000×1400 piksel, JPG, 500 KB gacha.
+Fayl bo‘lmasa ilova hozirgi chizma tasvirni ko‘rsatadi.
+
+Surat boshqa shaxsga tegishli bo‘lsa, undan rozilik olinishi kerak;
+voyaga yetmagan bo‘lsa — ota-onasidan yozma rozilik.
+
+## 11. Zaxira nusxa
 
 Admin panel → Statistika → «Zaxira nusxa (JSON)». Faylni saqlab qo'ying.
 Shuningdek «To'liq hisobotni Excel'ga chiqarish» — barcha foydalanuvchilar,

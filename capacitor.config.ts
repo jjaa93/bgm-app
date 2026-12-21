@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
   appId: 'uz.sport.bgmyuklama',
-  appName: 'BGM-Yuklama',
+  appName: 'Badiiy gimnastika mashg‘ulot yuklamasini optimallashtirish monitoringini amalga oshiruvchi mobil ilova',
   webDir: 'dist',
   android: {
     allowMixedContent: false,
